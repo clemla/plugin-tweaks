@@ -1,7 +1,6 @@
 import { definePluginSettings } from "@api/Settings";
-import { OptionType, Devs } from "@utils/types";
+import { OptionType } from "@utils/types";
 import definePlugin from "@utils/types";
-import { Devs as PluginDevs } from "@utils/constants";
 
 import * as customRpcTimeReset from "./tweaks/customRpcTimeReset";
 import type { Tweak } from "./types";
