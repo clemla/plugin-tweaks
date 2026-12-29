@@ -1,5 +1,5 @@
 export interface Tweak {
-    id: string;
+    isEnabled(): boolean;
     start(): void;
     stop(): void;
 }
