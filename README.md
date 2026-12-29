@@ -32,14 +32,7 @@ Sorts activities by Discord application ID before the local activity list is pub
 
 Toggle: **Prioritize CustomRPC**
 
-In the **Activity order** multiline setting, enter one application ID per line, from highest to lowest priority. The default order is:
-
-```text
-1134177189449973841
-1587477689613422657
-```
-
-That puts CustomRPC first and FeatherPlay second. Add, remove, or move IDs to change the order. Blank lines, duplicate IDs, and non-numeric values are ignored. Activities whose IDs are not listed are kept afterwards in their original relative order.
+The **Activity order** multiline setting is empty by default. Enter one Discord application ID per line, from highest to lowest priority. This keeps the plugin independent from any specific user's applications. Add, remove, or move IDs to change the order. Blank lines, duplicate IDs, and non-numeric values are ignored. Activities whose IDs are not listed are kept afterwards in their original relative order.
 
 ## Adding a tweak
 
