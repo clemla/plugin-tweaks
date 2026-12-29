@@ -25,9 +25,15 @@ const settings = definePluginSettings({
     },
     prioritizeCustomRPC: {
         type: OptionType.BOOLEAN,
-        description: "Put CustomRPC first, FeatherPlay second, and keep all other activities in their original order",
+        description: "Sort activities using the application ID order below",
         default: false,
         onChange: syncTweaks
+    },
+    activityOrder: {
+        type: OptionType.STRING,
+        description: "Application IDs in priority order, one ID per line. Activities not listed are kept afterwards in their original order.",
+        default: "1134177189449973841\n1587477689613422657",
+        multiline: true
     }
 });
 
@@ -53,7 +59,6 @@ export default definePlugin({
     settings,
 
     // Sort the internal LocalActivityStore array before SelfPresenceStore publishes it to Discord.
-    // The function is a no-op while the setting is disabled.
     patches: [
         {
             find: '="LocalActivityStore",',
@@ -67,7 +72,11 @@ export default definePlugin({
     ],
 
     sortActivities(activities: activityPriority.Activity[]) {
-        return activityPriority.sortActivities(activities, settings.store.prioritizeCustomRPC);
+        return activityPriority.sortActivities(
+            activities,
+            settings.store.prioritizeCustomRPC,
+            settings.store.activityOrder
+        );
     },
 
     start() {
