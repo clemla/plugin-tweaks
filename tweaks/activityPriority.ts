@@ -2,27 +2,43 @@ export interface Activity {
     application_id?: string | number;
 }
 
-const CUSTOM_RPC_APP_ID = "1134177189449973841";
-const FEATHER_PLAY_APP_ID = "1587477689613422657";
-
 let enabled = false;
 
-export function sortActivities<T extends Activity>(activities: T[], isEnabled = enabled): T[] {
+export function parseActivityOrder(value: string): string[] {
+    const seen = new Set<string>();
+
+    return String(value ?? "")
+        .split(/\r?\n/)
+        .map(id => id.trim())
+        .filter(id => {
+            if (!/^\d+$/.test(id) || seen.has(id)) return false;
+            seen.add(id);
+            return true;
+        });
+}
+
+export function sortActivities<T extends Activity>(
+    activities: T[],
+    isEnabled = enabled,
+    orderText = ""
+): T[] {
     if (!isEnabled || !Array.isArray(activities) || activities.length < 2) {
         return activities;
     }
 
-    const priority = (activity: T) => {
-        const id = String(activity?.application_id ?? "");
+    const order = parseActivityOrder(orderText);
+    if (!order.length) return activities;
 
-        if (id === CUSTOM_RPC_APP_ID) return 0;
-        if (id === FEATHER_PLAY_APP_ID) return 1;
-        return 2;
-    };
+    const ranks = new Map(order.map((id, index) => [id, index]));
 
-    // Stable ordering: activities outside the two configured app IDs keep their relative order.
+    // Stable sort: listed application IDs follow the configured order.
+    // Unlisted activities remain afterwards in their original relative order.
     return activities
-        .map((activity, index) => ({ activity, index, rank: priority(activity) }))
+        .map((activity, index) => ({
+            activity,
+            index,
+            rank: ranks.get(String(activity?.application_id ?? "")) ?? order.length
+        }))
         .sort((a, b) => a.rank - b.rank || a.index - b.index)
         .map(({ activity }) => activity);
 }
