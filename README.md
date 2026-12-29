@@ -21,9 +21,22 @@ Then rebuild Equicord. Open **Settings → Plugins → Plugin Tweaks** to enable
 ## Current tweaks
 
 ### CustomRPC — Reset daily timestamp
+
 When CustomRPC's selected profile uses the **Time** timestamp mode, republishes the RPC at 00:01 local time so its elapsed timer starts again from midnight. It does nothing when CustomRPC is disabled or another timestamp mode is selected.
 
 Toggle: **Reset CustomRPC timestamp daily**
+
+### Activity Priority
+
+Prioritizes activities by their Discord application ID before the local activity list is published:
+
+1. **CustomRPC** — `1134177189449973841`
+2. **FeatherPlay** — `1587477689613422657`
+3. All other activities, preserving their original relative order.
+
+Toggle: **Prioritize CustomRPC and FeatherPlay**
+
+This changes the activity array at the LocalActivityStore construction point, before Discord's self-presence store publishes it. Discord may still apply its own ordering after receiving the presence.
 
 ## Adding a tweak
 
