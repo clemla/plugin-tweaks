@@ -1,5 +1,5 @@
 import { isPluginEnabled } from "@api/PluginManager";
-import { selectedProfile, setRpc, TimestampMode } from "@plugins/customRPC";
+import { selectedProfile, setRpc, TimestampMode } from "../../plugins/customRPC";
 
 let timeout: ReturnType<typeof setTimeout> | undefined;
 
