@@ -1,22 +1,14 @@
 import { definePluginSettings } from "@api/Settings";
-import { OptionType } from "@utils/types";
+import { OptionType, Devs } from "@utils/types";
 import definePlugin from "@utils/types";
-import { Devs } from "@utils/constants";
+import { Devs as PluginDevs } from "@utils/constants";
 
 import * as customRpcTimeReset from "./tweaks/customRpcTimeReset";
 import type { Tweak } from "./types";
 
-const tweaks: Tweak[] = [
-    {
-        id: "resetCustomRpcTimestamp",
-        start: customRpcTimeReset.start,
-        stop: customRpcTimeReset.stop
-    }
-];
-
 function syncTweaks() {
     for (const tweak of tweaks) {
-        if (settings.store[tweak.id]) {
+        if (tweak.isEnabled()) {
             tweak.start();
         } else {
             tweak.stop();
@@ -33,11 +25,19 @@ const settings = definePluginSettings({
     }
 });
 
+const tweaks: Tweak[] = [
+    {
+        isEnabled: () => settings.store.resetCustomRpcTimestamp,
+        start: customRpcTimeReset.start,
+        stop: customRpcTimeReset.stop
+    }
+];
+
 export default definePlugin({
     name: "PluginTweaks",
     description: "A collection of independent, individually toggleable tweaks",
     tags: ["Utility", "Customization"],
-    authors: [Devs.clem],
+    authors: [{ name: "clemla", id: 0n }],
     dependencies: ["CustomRPC"],
     settings,
 
