@@ -28,15 +28,18 @@ Toggle: **Reset CustomRPC timestamp daily**
 
 ### Activity Priority
 
-Prioritizes activities by their Discord application ID before the local activity list is published:
+Sorts activities by Discord application ID before the local activity list is published.
 
-1. **CustomRPC** — `1134177189449973841`
-2. **FeatherPlay** — `1587477689613422657`
-3. All other activities, preserving their original relative order.
+Toggle: **Prioritize CustomRPC**
 
-Toggle: **Prioritize CustomRPC and FeatherPlay**
+In the **Activity order** multiline setting, enter one application ID per line, from highest to lowest priority. The default order is:
 
-This changes the activity array at the LocalActivityStore construction point, before Discord's self-presence store publishes it. Discord may still apply its own ordering after receiving the presence.
+```text
+1134177189449973841
+1587477689613422657
+```
+
+That puts CustomRPC first and FeatherPlay second. Add, remove, or move IDs to change the order. Blank lines, duplicate IDs, and non-numeric values are ignored. Activities whose IDs are not listed are kept afterwards in their original relative order.
 
 ## Adding a tweak
 
