@@ -1,45 +1,53 @@
 import { isPluginEnabled } from "@api/PluginManager";
 import { selectedProfile, setRpc, TimestampMode } from "../../../plugins/customRPC";
 
-let timeout: ReturnType<typeof setTimeout> | undefined;
+const CHECK_INTERVAL = 15_000;
+const MAX_TIMESTAMP_AGE = 24 * 60 * 60 * 1000;
 
-function clearScheduledReset() {
-    if (timeout !== undefined) {
-        clearTimeout(timeout);
-        timeout = undefined;
+let interval: ReturnType<typeof setInterval> | undefined;
+let timestampStart: number | undefined;
+
+function getLocalMidnight() {
+    const midnight = new Date();
+    midnight.setHours(0, 0, 0, 0);
+    return midnight.getTime();
+}
+
+function checkTimestamp() {
+    if (
+        !isPluginEnabled("CustomRPC")
+        || selectedProfile()?.timestampMode !== TimestampMode.TIME
+    ) {
+        timestampStart = undefined;
+        return;
+    }
+
+    // TIME mode creates its timestamp from the current local midnight.
+    // Keep that timestamp as the reference and check whether it has passed 24 hours.
+    if (timestampStart === undefined) {
+        timestampStart = getLocalMidnight();
+    }
+
+    if (Date.now() - timestampStart >= MAX_TIMESTAMP_AGE) {
+        void setRpc();
+        // setRpc() creates a new TIME timestamp from today's local midnight.
+        timestampStart = getLocalMidnight();
     }
 }
 
-function scheduleNextReset() {
-    clearScheduledReset();
-
-    const now = new Date();
-    const nextReset = new Date(now);
-    nextReset.setDate(nextReset.getDate() + 1);
-    nextReset.setHours(0, 1, 0, 0);
-
-    timeout = setTimeout(() => {
-        timeout = undefined;
-
-        if (
-            isPluginEnabled("CustomRPC")
-            && selectedProfile()?.timestampMode === TimestampMode.TIME
-        ) {
-            // CustomRPC calculates the TIME timestamp from the current local midnight.
-            // Republish one minute after midnight to restart the elapsed timer.
-            void setRpc();
-        }
-
-        scheduleNextReset();
-    }, Math.max(1, nextReset.getTime() - now.getTime()));
-}
-
 export function start() {
-    if (timeout === undefined) {
-        scheduleNextReset();
+    if (interval === undefined) {
+        timestampStart = undefined;
+        checkTimestamp();
+        interval = setInterval(checkTimestamp, CHECK_INTERVAL);
     }
 }
 
 export function stop() {
-    clearScheduledReset();
+    if (interval !== undefined) {
+        clearInterval(interval);
+        interval = undefined;
+    }
+
+    timestampStart = undefined;
 }
