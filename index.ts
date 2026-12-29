@@ -59,8 +59,8 @@ export default definePlugin({
             find: '="LocalActivityStore",',
             replacement: [
                 {
-                    match: /HANG_STATUS.+?(?=!\i\(\)\(\i,\i\)&&)(?<=(\i)\.push.+?)/,
-                    replace: "replace: "$&$1=$self.sortActivities($1)"$1=$self.sortActivities($1);"
+                    match: /HANG_STATUS.+?(?=!\\i\\(\\)\\(\\i,\\i\\)&&)(?<=(\\i)\\.push.+?)/,
+                    replace: "$&$1=$self.sortActivities($1);"
                 }
             ]
         }
