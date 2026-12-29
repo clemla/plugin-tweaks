@@ -60,7 +60,7 @@ export default definePlugin({
             replacement: [
                 {
                     match: /HANG_STATUS.+?(?=!\i\(\)\(\i,\i\)&&)(?<=(\i)\.push.+?)/,
-                    replace: "$&$1=$self.sortActivities($1)"
+                    replace: "replace: "$&$1=$self.sortActivities($1)"$1=$self.sortActivities($1);"
                 }
             ]
         }
