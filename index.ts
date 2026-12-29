@@ -32,7 +32,7 @@ const settings = definePluginSettings({
     activityOrder: {
         type: OptionType.STRING,
         description: "Application IDs in priority order, one ID per line. Activities not listed are kept afterwards in their original order.",
-        default: "1134177189449973841\n1587477689613422657",
+        default: "",
         multiline: true
     }
 });
@@ -64,7 +64,7 @@ export default definePlugin({
             find: '="LocalActivityStore",',
             replacement: [
                 {
-                    match: /HANG_STATUS.+?(?=!\i\(\)\(\i,\i\)&&)(?<=(\i)\.push.+?)/,
+                    match: /HANG_STATUS.+?(?=!\\i\\(\\)\\(\\i,\\i\\)&&)(?<=(\\i)\\.push.+?)/,
                     replace: "$&$1=$self.sortActivities($1);"
                 }
             ]
