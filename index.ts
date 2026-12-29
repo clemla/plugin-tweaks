@@ -58,13 +58,14 @@ export default definePlugin({
     dependencies: ["CustomRPC"],
     settings,
 
-    // Sort the internal LocalActivityStore array before SelfPresenceStore publishes it to Discord.
+    // Sort activities before LocalActivityStore publishes the presence update.
+    // Keep this matcher identical to the one used by the upstream ActivityPriority plugin.
     patches: [
         {
             find: '="LocalActivityStore",',
             replacement: [
                 {
-                    match: /HANG_STATUS.+?(?=!\\i\\(\\)\\(\\i,\\i\\)&&)(?<=(\\i)\\.push.+?)/,
+                    match: /HANG_STATUS.+?(?=!i()(i,i)&&)(?<=(i).push.+?)/,
                     replace: "$&$1=$self.sortActivities($1);"
                 }
             ]
