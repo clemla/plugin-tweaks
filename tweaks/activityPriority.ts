@@ -29,7 +29,7 @@ export function sortActivities<T extends Activity>(
     const order = parseActivityOrder(orderText);
     if (!order.length) return activities;
 
-    const ranks = new Map(order.map((id, index) => [id, index]));
+    const ranks = new Map<string, number>(order.map((id, index): [string, number] => [id, index]));
 
     // Stable sort: listed application IDs follow the configured order.
     // Unlisted activities remain afterwards in their original relative order.
