@@ -59,6 +59,27 @@ From the root of your Equicord source directory, run:
 git clone https://github.com/clemla/plugin-tweaks.git src/userplugins/pluginTweaks
 ```
 
+
+
+### ⭐ Keep it installed and up to date with Equicord Updater
+
+You can use [**Equicord Updater**](https://github.com/clemla/equicord-updater) to install this plugin automatically alongside Equicord and keep it updated whenever you update your client.
+
+1. Clone and set up [Equicord Updater](https://github.com/clemla/equicord-updater) by following its README.
+2. Open the updater's `config.json`.
+3. Add this repository URL to the `plugins` array:
+
+```json
+{
+  "repository": "https://github.com/Equicord/Equicord",
+  "plugins": [
+    "https://github.com/clemla/plugin-tweaks"
+  ]
+}
+```
+
+The updater will pull this plugin together with Equicord, then build and inject the updated client. This is the easiest way to keep the tweaks installed and current without manually cloning or updating the plugin.
+
 ### 3. Rebuild Equicord
 
 Build or restart Equicord using your usual development workflow.
